@@ -322,7 +322,7 @@
   <p class="sub">Список моделей в Cloudflare KV</p>
   <div style="margin-bottom:14px">
     <label class="lb">API base</label>
-    <input class="fld mono" id="apiBase" placeholder="https://ai.vixle.top" spellcheck="false">
+    <input class="fld mono" id="apiBase" placeholder="https://ai.vixle.uk" spellcheck="false">
   </div>
   <div style="margin-bottom:20px">
     <label class="lb">Пароль</label>
@@ -477,7 +477,7 @@
 (function () {
   'use strict';
 
-  var DEFAULT_BASE = 'https://ai.vixle.top';
+  var DEFAULT_BASE = 'https://ai.vixle.uk';
   var ICONS = ['gemini', 'chatgpt', 'claude', 'deepseek', 'gemma', 'openrouter'];
   /* подсказки, а не ограничение: воркер принимает любое значение вида [a-z][a-z0-9_-]{0,15} */
   var EFFORT_HINTS = ['none', 'minimal', 'low', 'medium', 'high', 'xhigh'];
@@ -499,6 +499,8 @@
 
   /* ---------- состояние ---------- */
   var base = localStorage.getItem('admin_api_base') || DEFAULT_BASE;
+  /* домен vixle.top больше не работает */
+  if (/vixle\.top/i.test(base)) base = DEFAULT_BASE;
   var token = sessionStorage.getItem('admin_token') || '';
   var models = [];
   var snapshot = '[]';          // последнее сохранённое состояние

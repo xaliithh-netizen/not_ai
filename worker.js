@@ -1,5 +1,5 @@
 /**
- * ai.vixle.top — Cloudflare Worker
+ * ai.vixle.uk — Cloudflare Worker
  *  /api/models        GET  -> список моделей из KV (или дефолт)
  *  /api/models        POST -> сохранение списка (Authorization: Bearer 1234)
  *  /api/models/reset  POST -> сброс к дефолту
@@ -425,7 +425,7 @@ async function proxyOpenRouter(request, url, env) {
     if (entry) headers.set('Authorization', 'Bearer ' + entry.key);
   }
 
-  if (!headers.has('HTTP-Referer')) headers.set('HTTP-Referer', 'https://ai.vixle.top');
+  if (!headers.has('HTTP-Referer')) headers.set('HTTP-Referer', 'https://ai.vixle.uk');
   if (!headers.has('X-Title')) headers.set('X-Title', 'not ai');
 
   const init = { method: request.method, headers, redirect: 'follow' };
@@ -611,7 +611,7 @@ export default {
 
       try {
         const r = await fetch(UPSTREAM_ORIGIN + '/api/v1/auth/key', {
-          headers: { 'Authorization': 'Bearer ' + real, 'HTTP-Referer': 'https://ai.vixle.top', 'X-Title': 'not ai' }
+          headers: { 'Authorization': 'Bearer ' + real, 'HTTP-Referer': 'https://ai.vixle.uk', 'X-Title': 'not ai' }
         });
         if (!r.ok) return json({ ok: false, error: 'OpenRouter ответил HTTP ' + r.status }, 502);
         const d = await r.json();
